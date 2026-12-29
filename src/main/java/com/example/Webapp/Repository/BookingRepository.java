@@ -11,20 +11,7 @@ import java.time.LocalDate;
 import java.util.*;
 @Repository
 public interface BookingRepository extends JpaRepository<BookingEntity,Long> {
-	@Query("SELECT b.servicename, b.date, b.price, b.state, tt.name, tt.phonenumber " +
-		       "FROM BookingEntity b " +
-		       "JOIN TechBookingEntity t ON b.id = t.booking.id " +
-		       "JOIN CustomerEntity c ON b.phonenumber = c.phonenumber " +
-		       "JOIN TechnicianEntity tt ON tt.id = t.technician.id " +
-		       "WHERE c.phonenumber = :phonenumber " +
-		       "ORDER BY b.date DESC")
-	List<Object[]> findByPhonenumberOrderByDateDesc(@Param("phonenumber")String phonenumber);
-//	//List<BookingEntity> findByPhonenumberOrderByDateDesc(String phonenumber);
-//	@Query("SELECT "+
-//			"FROM BookingEntity b "+
-//			"JOIN TechBookingEntity t ON b.id=t.booking.id " +
-//			"JOIN CustomerEntity c ON b.phonenumber=c.phonenumber"+
-//			"JOIN TechnicianEntity tt tt.id=t.technician.id and c.phonenumber=")
+	List<BookingEntity> findByPhonenumberOrderByDateDesc(String phonenumber);
 	List<BookingEntity> findByDateAndState(LocalDate date,String state);
 	Optional<BookingEntity> findById(Long id);
 //	List<BookingEntity> findByDate(LocalDate date);
@@ -84,5 +71,4 @@ public interface BookingRepository extends JpaRepository<BookingEntity,Long> {
 		List<Object[]> getYearlyCatReport(@Param("year") int year);
 
 		List<BookingEntity> findByDateOrderByState(LocalDate date);
-		List<BookingEntity> findByPhonenumber(String phone);
 }

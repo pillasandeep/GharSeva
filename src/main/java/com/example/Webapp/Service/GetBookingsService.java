@@ -12,7 +12,7 @@ public class GetBookingsService {
 
 	@Autowired
 	BookingRepository bookrepo;
-	public List<Object[]> getHistory(String phonenumber)
+	public List<BookingEntity> getHistory(String phonenumber)
 	{
 		return bookrepo.findByPhonenumberOrderByDateDesc(phonenumber);
 	}

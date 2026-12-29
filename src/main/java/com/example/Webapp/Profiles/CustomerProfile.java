@@ -1,5 +1,5 @@
 package com.example.Webapp.Profiles;
-//this was customer profile
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -38,7 +38,7 @@ public class CustomerProfile {
 		model.addAttribute("customer",customer);
 		{
 			String phone=(String)session.getAttribute("phonenumber");
-			List <Object[]>list=getrepo.getHistory(phone);
+			List <BookingEntity>list=getrepo.getHistory(phone);
 			model.addAttribute("historyList", list);
 		}
 		return "profile";
