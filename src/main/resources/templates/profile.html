@@ -81,19 +81,27 @@
     
 	<div class="list-group" th:if="${historyList}">
 	  <div class="list-group-item" th:each="booking : ${historyList}">
-	    <h4 class="list-group-item-heading" th:text="${booking.servicename}">AC Repair</h4>
+	    <h4 class="list-group-item-heading" th:text="${booking[0]}">AC Repair</h4>
 	    <p class="list-group-item-text">
-	      <strong>Date:</strong> <span th:text="${booking.date}">2025-08-01</span><br>
-	      <strong>Price:</strong> ₹<span th:text="${booking.price}">499</span><br>
-	      
+	      <strong>Date:</strong> <span th:text="${booking[1]}">2025-08-01</span><br>
+	      <strong>Price:</strong> ₹<span th:text="${booking[2]}">499</span><br>
+		 
 	      <!-- Status mapping -->
 		  <strong>Status:</strong>
-		  <span th:switch="${booking.state}">
+		  <span th:switch="${booking[3]}">
 		    <span th:case="'Pending'" class="status status-pending">⏳ Waiting for Admin Action</span>
 		    <span th:case="'Assigned'" class="status status-assigned">🛠️ Assigned to Technician</span>
 		    <span th:case="'Completed'" class="status status-completed">✅ Service Completed</span>
 		    <span th:case="*" class="status status-unknown">ℹ️ Unknown Status</span>
 		  </span>
+		  <div th:if="${booking[3] == 'Assigned' or booking[3] == 'Completed'}">
+		      <br>
+		      <strong>Technician Name:</strong>
+		      <span th:text="${booking[4]}"></span><br>
+
+		      <strong>Technician Phone:</strong>
+		      <span th:text="${booking[5]}"></span>
+		  </div>
 	    </p>
 	  </div>
 	</div>

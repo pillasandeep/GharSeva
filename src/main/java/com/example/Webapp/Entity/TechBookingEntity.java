@@ -13,15 +13,25 @@ public class TechBookingEntity {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long techid; // Primary key for this table
 
-    @ManyToOne
-    @JoinColumn(name = "technician_id", referencedColumnName = "id")
+//    @ManyToOne
+//    @JoinColumn(name = "technician_id", referencedColumnName = "id")
+//    @JsonIgnore
+//    private TechnicianEntity technician;
+//
+//    @OneToOne
+//    @JoinColumn(name = "booking_id", referencedColumnName = "id")
+//    @JsonIgnore
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "technician_id")
     @JsonIgnore
     private TechnicianEntity technician;
 
-    @OneToOne
-    @JoinColumn(name = "booking_id", referencedColumnName = "id")
+    @OneToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "booking_id")
     @JsonIgnore
     private BookingEntity booking;
+    
+ //   private BookingEntity booking;
 
     // ✅ New field to track service status
     @Column(length = 50)

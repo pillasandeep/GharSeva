@@ -1,124 +1,277 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
-    <title>Checkout Form</title>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <style>
-        body {
-            font-family: 'Segoe UI', sans-serif;
-            background-color: #f4f4f4;
-            padding: 20px;
-        }
-        .container {
-            max-width: 500px;
-            background-color: white;
-            padding: 30px;
-            margin: auto;
-            border-radius: 10px;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-        }
-        h2 {
-            text-align: center;
-            margin-bottom: 25px;
-        }
-        label {
-            font-weight: bold;
-        }
-        input, textarea, select {
-            width: 100%;
-            padding: 10px;
-            margin-top: 6px;
-            margin-bottom: 20px;
-            border: 1px solid #ccc;
-            border-radius: 5px;
-        }
-        .btn {
-            background-color: #007bff;
-            border: none;
-            color: white;
-            padding: 12px 20px;
-            width: 100%;
-            border-radius: 5px;
-            font-size: 16px;
-            cursor: pointer;
-        }
-        .btn:hover {
-            background-color: #0056b3;
-        }
-        .error {
-            color: red;
-            text-align: center;
-            margin-bottom: 10px;
-        }
-        .message {
-            color: green;
-            text-align: center;
-            margin-bottom: 10px;
-        }
-    </style>
+    <title>Checkout | GharSeva</title>
+
+    <link rel="stylesheet" th:href="@{/css/checkout.css}">
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
+
 <body>
-<div class="container">
-    <h2>Checkout Form</h2>
 
-    <!-- Show error if present -->
-    <div th:if="${error}" class="error" th:text="${error}"></div>
+<div class="checkout-container">
 
-    <!-- Show success message if present -->
-    <div th:if="${message}" class="message" th:text="${message}"></div>
+    <!-- LEFT SIDE -->
+    <div class="checkout-left">
 
-    <form th:action="@{/checkout}" method="post" th:object="${booking}">
-        <label for="name">Customer Name</label>
-        <input type="text" id="name" th:field="*{name}" placeholder="Enter your name" required />
+        <h2>Checkout</h2>
+        <p class="subtitle">
+            Select your service address or add a new one.
+        </p>
 
-        <label for="alternatePhoneNumber">Alternate Phone Number</label>
-        <input type="text" id="sphonenumber" th:field="*{sphonenumber}" placeholder="Enter alternate number" required />
+        <!-- ========================= -->
+        <!-- RECENT ADDRESSES -->
+        <!-- ========================= -->
 
-        <label for="fixedLocation">Select Nearby Area</label>
-        <select id="fixedLocation" onchange="updateAddress()" class="form-select">
-            <option value="">-- Select an area --</option>
-            <option value="Yellamachili">Yellamachili</option>
-			<option value="Linekothur">Linekothur</option>
-			<option value="Ramarayudupalem">Ramarayuduapalem</option>
-			<option value="Archuthapuram">Archuthapuram</option>
-			<option value="Kothuru">Kothuru</option>
-			<option value="Narayanapuram">Narayanapuram</option>
-			<option value="Dimili">Dimili</option>
-            <option value="Kothapalem">Kothapalem</option>
-            <option value="Yerravaram">Yerravaram</option>
-            <option value="Somalingapalem">Somalingapalem</option>
-            <option value="Mulajampa">Mulajampa</option>
-			<option value="Jampapalem">Jampapalem</option>
-			<option value="Chuchukonda">Chuchukonda</option>
-			<option value="Ganaparthi">Ganaparthi</option>
-			<option value="Mulajampa">Mulajampa</option>
+        <div class="section">
 
+            <div class="section-header">
+                <h3>
+                    <i class="fa-solid fa-location-dot"></i>
+                    Choose Service Address
+                </h3>
+            </div>
 
+            <!-- If addresses available -->
 
-			
-        </select>
-		<label for="address">Full Address</label>
-		<textarea id="address" th:field="*{address}" rows="3" placeholder="Enter your full address" required></textarea>
+            <div th:if="${recentAddresses != null && !recentAddresses.isEmpty()}">
 
-       
-        <label for="landmark">Landmark</label>
-        <input type="text" id="landmark" th:field="*{landmark}" placeholder="Nearby landmark" required />
+                <div class="address-card"
+                     th:each="address : ${recentAddresses}">
 
-        <button type="submit" class="btn">Confirm Booking</button>
-    </form>
+                    <label>
+
+                        <input type="radio"
+                               name="selectedAddress">
+
+                        <div class="address-details">
+
+                            <div class="address-title">
+                                Recently Used
+                            </div>
+
+                            <div class="customer-name"
+                                 th:text="${address.name}">
+                                Customer Name
+                            </div>
+
+                            <div class="phone"
+                                 th:text="${address.phonenumber}">
+                                9876543210
+                            </div>
+
+                            <div class="address-text"
+                                 th:text="${address.address}">
+                                Address
+                            </div>
+
+                            <div class="landmark"
+                                 th:text="${address.landmark}">
+                                Landmark
+                            </div>
+
+                            <div class="last-used">
+                                Recently Used
+                            </div>
+
+                        </div>
+
+                    </label>
+
+                </div>
+
+            </div>
+
+            <!-- No previous addresses -->
+
+            <div class="empty-address"
+                 th:if="${recentAddresses == null || recentAddresses.isEmpty()}">
+
+                <i class="fa-solid fa-circle-info"></i>
+
+                <span>
+                    No previous addresses found.
+                    Please add a new service address.
+                </span>
+
+            </div>
+
+            <!-- Add Address -->
+
+            <button type="button"
+                    id="addAddressBtn"
+                    class="add-address-btn">
+
+                <i class="fa-solid fa-plus"></i>
+
+                Add New Address
+
+            </button>
+
+        </div>
+
+        <!-- ========================= -->
+        <!-- CUSTOMER FORM -->
+        <!-- ========================= -->
+
+        <form th:action="@{/checkout}"
+              method="post"
+              id="checkoutForm">
+
+            <div class="section">
+
+                <h3>
+                    <i class="fa-solid fa-user"></i>
+                    Customer Details
+                </h3>
+
+                <div class="form-group">
+
+                    <label>Name</label>
+
+                    <input
+                            type="text"
+                            name="name"
+                            id="name"
+                            required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Phone Number</label>
+
+                    <input
+                            type="text"
+                            name="phonenumber"
+                            id="phone"
+                            required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Alternative Phone</label>
+
+                    <input
+                            type="text"
+                            name="sphonenumber">
+
+                </div>
+
+            </div>
+
+            <!-- ========================= -->
+
+            <div class="section">
+
+                <h3>
+                    <i class="fa-solid fa-house"></i>
+                    Service Address
+                </h3>
+
+                <div class="form-group">
+
+                    <label>Address</label>
+
+                    <textarea
+                            name="address"
+                            id="address"
+                            rows="4"
+                            required></textarea>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Landmark</label>
+
+                    <input
+                            type="text"
+                            name="landmark"
+                            id="landmark">
+
+                </div>
+
+            </div>
+
+        </form>
+
+    </div>
+
+    <!-- ========================================= -->
+    <!-- RIGHT SIDE -->
+    <!-- ========================================= -->
+
+    <div class="checkout-right">
+
+        <div class="summary-card">
+
+            <h3>
+                <i class="fa-solid fa-cart-shopping"></i>
+                Order Summary
+            </h3>
+
+            <div class="summary-items">
+
+                <div class="summary-item"
+                     th:each="cart : ${list}">
+
+					 <span th:text="${cart.servicename}">Dummuy</span>
+
+					 <span>
+					 ₹<span th:text="${cart.price}">899</span>
+					 </span>
+
+                </div>
+
+            </div>
+
+            <hr>
+
+            <div class="summary-total">
+
+                <span>Total</span>
+
+                <span>
+
+                    ₹<span th:text="${total}">
+                        0
+                    </span>
+
+                </span>
+
+            </div>
+
+            <div class="visit-info">
+
+                <i class="fa-solid fa-clock"></i>
+
+                Technician will contact you
+                after booking confirmation.
+
+            </div>
+
+            <button
+                    type="submit"
+                    form="checkoutForm"
+                    class="place-order-btn">
+
+                <i class="fa-solid fa-check"></i>
+
+                Place Booking
+
+            </button>
+
+        </div>
+
+    </div>
+
 </div>
 
-<script>
-    function updateAddress() {
-        const dropdown = document.getElementById('fixedLocation');
-        const addressField = document.getElementById('address');
-        const selectedLocation = dropdown.value;
+<script th:src="@{/js/checkout.js}"></script>
 
-        if (selectedLocation) {
-            addressField.value = selectedLocation + ", ";
-        }
-    }
-</script>
 </body>
 </html>
