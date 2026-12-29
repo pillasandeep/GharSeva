@@ -7,7 +7,6 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
-import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -33,7 +32,7 @@ public class BookingEntity {
 	private LocalTime time;
 	private int price;
 	private String state;
-	@OneToOne(mappedBy = "booking",fetch = FetchType.LAZY)
+	@OneToOne(mappedBy = "booking")
 	@JsonIgnore
 	private TechBookingEntity techBooking;
 	public TechBookingEntity getTechnician() { 
