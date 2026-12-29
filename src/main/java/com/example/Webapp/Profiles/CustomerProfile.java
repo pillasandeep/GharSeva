@@ -38,7 +38,7 @@ public class CustomerProfile {
 		model.addAttribute("customer",customer);
 		{
 			String phone=(String)session.getAttribute("phonenumber");
-			List <BookingEntity>list=getrepo.getHistory(phone);
+			List <Object[]>list=getrepo.getHistory(phone);
 			model.addAttribute("historyList", list);
 		}
 		return "profile";
